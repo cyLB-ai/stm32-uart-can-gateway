@@ -1,0 +1,2 @@
+wall_time,elapsed_h,reboots,probe_err,usartRx_free,cmd_task_free,tx_task_free,can_task_free,rx_bytes,rx_frame_ok,rx_ring_drop,rx_frame_err,cmd_q_drop,tx_q_drop,tx_frames,route_tx,route_ok,route_to,note
+2026-12-31 23:06:55,0.0000,0,0,756,632,820,796,31,3,0,0,0,0,3,,,,

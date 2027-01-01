@@ -1,0 +1,21 @@
+[2026-12-31 23:05:16] 长稳测试启动: port=COM11 hours=0.020 interval=10s
+[2026-12-31 23:05:16] 串口已打开 COM11 @ 115200
+[2026-12-31 23:05:16] t=0.00h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:05:26] t=0.00h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:05:36] t=0.01h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:05:46] t=0.01h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:05:56] t=0.01h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:06:06] t=0.01h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:06:16] t=0.02h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:06:26] t=0.02h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+
+================ 长稳测试汇总 ================
+端口        : COM11
+运行时长    : 0.020 小时（72.0 秒）
+采样次数    : 8
+检测到复位  : 0 次
+查询异常    : 0 次
+各任务最小剩余栈(字节): {'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796}
+结果        : PASS
+CSV         : doc/longrun_20261231_230516.csv
+日志        : doc/longrun_20261231_230516.log

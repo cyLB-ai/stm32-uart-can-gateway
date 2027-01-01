@@ -1,0 +1,43 @@
+[2026-12-31 23:07:42] 长稳测试启动: port=COM11 hours=72.000 interval=300s
+[2026-12-31 23:07:42] 串口已打开 COM11 @ 115200
+[2026-12-31 23:07:42] t=0.00h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:12:42] t=0.08h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:17:42] t=0.17h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:22:42] t=0.25h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:27:42] t=0.33h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:32:42] t=0.42h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:37:42] t=0.50h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:42:42] t=0.58h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:47:42] t=0.67h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:52:42] t=0.75h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2026-12-31 23:57:42] t=0.83h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:02:42] t=0.92h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:07:42] t=1.00h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:12:42] t=1.08h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:17:42] t=1.17h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:22:42] t=1.25h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:27:42] t=1.33h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:32:42] t=1.42h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:37:42] t=1.50h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:42:42] t=1.58h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:47:42] t=1.67h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:52:42] t=1.75h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 00:57:42] t=1.83h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:02:42] t=1.92h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:07:42] t=2.00h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:12:42] t=2.08h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:17:42] t=2.17h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:22:42] t=2.25h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:27:42] t=2.33h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+[2027-01-01 01:32:42] t=2.42h reboot=0 probe=0 free(task)={'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796} rx_bytes=31 ok=3 drop=0 err=0 cmd_drop=0 tx_drop=0
+
+================ 长稳测试汇总 ================
+端口        : COM11
+运行时长    : 2.500 小时（9000.0 秒）
+采样次数    : 30
+检测到复位  : 0 次
+查询异常    : 0 次
+各任务最小剩余栈(字节): {'usartRx': 756, 'cmd_task': 632, 'tx_task': 820, 'can_task': 796}
+结果        : PASS
+CSV         : doc/longrun_20261231_230742.csv
+日志        : doc/longrun_20261231_230742.log
