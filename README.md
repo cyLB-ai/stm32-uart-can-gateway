@@ -6,12 +6,12 @@
 
 | 项目 | 实现 | 实测/结论 |
 |---|---|---|
-| UART 接收 | DMA + IDLE + 512B 环形缓冲 + 任务通知 | 115200bps 满负荷 30 分钟：571451 帧 / 2056823 字节，`rx_frame_ok`、`rx_bytes` 与发送完全一致，`ring_drop/frame_err/cmd_q_drop = 0` |
+| UART 接收 | DMA + IDLE + 512B 环形缓冲 + 任务通知 | 115200bps 满负荷 30 分钟：571451 帧 / 20568323 字节（平均约 11427 B/s，约 99.2% 线速），`rx_frame_ok`、`rx_bytes` 与发送完全一致，`ring_drop/frame_err/cmd_q_drop = 0` |
 | CAN 转发 | 8 槽事务表、seq 匹配、200ms×3 重传（总 600ms 超时）、路由表 | 非法 dst 回 `ERR_PARAM` 不占槽；拔掉从机约 600ms 回 `ERR_TIMEOUT` |
 | CAN 总线恢复 | `AutoBusOff = ENABLE`（ABOM） | 拔插 CANH/CANL 后 **0.5s** 恢复通信（要求 ≤5s），无需复位 |
 | 从机去重 | 8 项 `(seq, cmd)` 缓存，命中重发缓存 ACK | 同 seq 连发只执行一次（LED 只翻一次） |
 | 可观测性 | CLI 5 条：`help/task/stat/reset/route` + 7 项运行统计 | 可读任务栈水位、路由计数、丢帧计数 |
-| 可靠性 | 4 任务心跳 + `defaultTask` 汇总喂狗，IWDG ≈1.25s | 连续运行 24 小时无复位，栈水位稳定 |
+| 可靠性 | 4 任务心跳 + `defaultTask` 汇总喂狗，IWDG ≈1.25s | 连续运行约 23 小时（实测 23.17h）无复位，栈水位稳定 |
 | 栈水位 | 每任务 1024B（defaultTask 512B） | 最小剩余：usartRx 756B / cmd_task 632B / tx_task 820B / can_task 796B |
 
 > 详细设计、需求与测试数据见 [doc/需求规格说明书.md](doc/需求规格说明书.md)、[doc/设计说明书.md](doc/设计说明书.md)、[doc/测试报告.md](doc/测试报告.md)。
@@ -53,13 +53,17 @@ HAL/硬件  USART1、CAN1、DMA、IWDG
 | usartRx | UART 接收解析 | Normal3 | 1024B | 任务通知 20ms |
 | defaultTask | CAN 初始化、看门狗检查 | Normal | 512B | osDelay 100ms |
 
+> 优先级实际数值（CMSIS 枚举值直接作为 FreeRTOS 优先级，数值越大越高）：cmd_task=36、can_task=34、tx_task=33、usartRx=27、defaultTask=24；`configMAX_PRIORITIES=56`。
+
 **数据流**：PC 帧 → UART DMA → 环形缓冲 → `usartRx` 解析 → `g_cmd_queue` → `cmd_task` 查路由表/事务槽 → `g_cantx_queue` → `can_task` 组 CAN 帧 → F103 执行/去重并发 ACK → CAN RX0 中断 → `can_task` 投递 → `cmd_task` 匹配 seq → `g_tx_queue` → `tx_task` DMA 发送 → PC。
 
 ## 协议速览
 
 **UART 帧**：`AA 55 LEN CMD DATA[LEN] CRC8 0D`（CRC-8/ATM，poly 0x07，init 0x00，覆盖 `LEN+CMD+DATA`，LEN≤60）
 
-**命令字**：`0x00 ACK`、`0x01 VER`、`0x02 LED`、`0x03 STAT`、`0x04 CAN 转发`、`0x05 CLI`、`0xF0 EVT_CAN`
+**UART 命令字**：`0x00 ACK`、`0x01 VER`、`0x02 LED`（网关板 LED）、`0x03 STAT`、`0x04 CAN 转发`、`0x05 CLI`、`0xF0 EVT_CAN`
+
+> 注意：UART `0x02` 控制网关（F407）LED；转发给 F103 从机的 CAN 命令字由转发载荷中的 `cmd` 指定，目前 `0x20` = 翻转从机 PA5 LED，两者处于不同层、不冲突。
 
 **ACK 载荷**：`[src_cmd][err][seq][data...]`（CLI 应答在 seq 后多 1 字节 `flag`，bit0=1 表示最后一片）
 
@@ -108,7 +112,7 @@ tools/                  Python 上位机与测试脚本
    python gateway.py COM11            # 基础协议测试
    python flood_test.py COM11 60      # 60 秒满负荷压测（1800 秒为 30 分钟）
    python busoff_test.py COM11 40     # 拔插 CAN 线测恢复时间
-   python longrun_test.py COM11 24    # 24 小时长稳记录（默认 72h，可传小时数）
+   python longrun_test.py COM11 24    # 约 24 小时长稳记录（可传小时数）
    ```
    把 `COM11` 换成实际串口号；脚本运行前先关闭 `app.py` 和串口助手（同一 COM 口只能被一个程序占用）。
 
@@ -121,7 +125,7 @@ tools/                  Python 上位机与测试脚本
 | [doc/测试报告.md](doc/测试报告.md) | 用例、实测数据、缺陷记录、验收对照 |
 | [doc/flood_20261231_004626.txt](doc/flood_20261231_004626.txt) | 30 分钟满负荷压测原始日志 |
 | [doc/busoff_20261231_132856.txt](doc/busoff_20261231_132856.txt) | CAN 断开恢复原始日志 |
-| [doc/longrun_20270101_014236.csv](doc/longrun_20270101_014236.csv) | 24 小时长稳采样数据（栈水位/统计） |
+| [doc/longrun_20270101_014236.csv](doc/longrun_20270101_014236.csv) | 约 23 小时长稳采样数据（栈水位/统计） |
 | [doc/BUGLOG.md](doc/BUGLOG.md) | 调试问题记录 |
 
 ## 已知限制
