@@ -12,7 +12,7 @@
 | 从机去重 | 8 项 `(seq, cmd)` 缓存，命中重发缓存 ACK | 同 seq 连发只执行一次（LED 只翻一次） |
 | 可观测性 | CLI 5 条：`help/task/stat/reset/route` + 7 项运行统计 | 可读任务栈水位、路由计数、丢帧计数 |
 | 可靠性 | 4 任务心跳 + `defaultTask` 汇总喂狗，IWDG ≈1.25s | 连续运行约 23 小时（实测 23.17h）无复位，栈水位稳定 |
-| 栈水位 | 每任务 1024B（defaultTask 512B） | 最小剩余：usartRx 756B / cmd_task 632B / tx_task 820B / can_task 796B |
+| 栈水位 | 每任务 1024B（defaultTask 512B） | 最小剩余：usartRx 756B / cmd_task 632B（长稳期间偶发最低 600B）/ tx_task 820B / can_task 796B |
 
 > 详细设计、需求与测试数据见 [doc/需求规格说明书.md](doc/需求规格说明书.md)、[doc/设计说明书.md](doc/设计说明书.md)、[doc/测试报告.md](doc/测试报告.md)。
 
